@@ -4,13 +4,15 @@
 
 Новости версий, инструкции и известные проблемы — в канале [VoidVPN · Обновления и помощь](https://t.me/VoidVPN_Updates).
 
+**Windows 0.4.28 beta** исправляет номер версии в интерфейсе и открытие окна из трея повторным запуском ярлыка. [Скачать обновление](https://github.com/VoidVPN-Official/voidvpn-windows/releases/tag/v0.4.28).
+
 **Обновление от 9 декабря 2026 года.** Для Android и Android TV вышла [версия 0.2.16 beta](https://github.com/VoidVPN-Official/voidvpn-windows/releases/tag/android-v0.2.16). Она доступна через «Проверить обновления» и [прямую загрузку APK](https://github.com/VoidVPN-Official/voidvpn-windows/releases/download/android-v0.2.16/VoidVPN-Android-TV-0.2.16-beta.apk).
 
 ## Официальные загрузки
 
 | Устройство | Версия и требования | Загрузка |
 | --- | --- | --- |
-| Windows | 0.4.26 beta · Windows 10/11, x64 | [Установщик EXE](https://github.com/VoidVPN-Official/voidvpn-windows/releases/download/v0.4.26/VoidVPN-Setup-0.4.26.exe) · [Portable и контрольные суммы](https://github.com/VoidVPN-Official/voidvpn-windows/releases/tag/v0.4.26) |
+| Windows | 0.4.28 beta · Windows 10/11, x64 | [Установщик EXE](https://github.com/VoidVPN-Official/voidvpn-windows/releases/download/v0.4.28/VoidVPN-Setup-0.4.28.exe) · [Portable и контрольные суммы](https://github.com/VoidVPN-Official/voidvpn-windows/releases/tag/v0.4.28) |
 | Android | 0.2.16 beta · Android 8.0+ | [Скачать APK](https://github.com/VoidVPN-Official/voidvpn-windows/releases/download/android-v0.2.16/VoidVPN-Android-TV-0.2.16-beta.apk) · [Релиз и контрольные суммы](https://github.com/VoidVPN-Official/voidvpn-windows/releases/tag/android-v0.2.16) |
 | Android TV | Тот же APK 0.2.16 beta · Android TV 8.0+ | [Скачать APK для ТВ](https://github.com/VoidVPN-Official/voidvpn-windows/releases/download/android-v0.2.16/VoidVPN-Android-TV-0.2.16-beta.apk) |
 | iPhone / iPad | Собственное приложение ещё не опубликовано | Инструкции для стороннего клиента — в поддержке бота |
