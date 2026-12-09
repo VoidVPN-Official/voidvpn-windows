@@ -9,8 +9,8 @@
 | Устройство | Версия и требования | Загрузка |
 | --- | --- | --- |
 | Windows | 0.4.22 beta · Windows 10/11, x64 | [Установщик EXE](https://github.com/VoidVPN-Official/voidvpn-windows/releases/download/v0.4.22/VoidVPN-Setup-0.4.22.exe) · [Portable и контрольные суммы](https://github.com/VoidVPN-Official/voidvpn-windows/releases/latest) |
-| Android | 0.2.14 beta · Android 8.0+ | [Скачать APK](https://github.com/VoidVPN-Official/voidvpn-windows/releases/download/android-v0.2.14/VoidVPN-Android-TV-0.2.14-beta.apk) · [Релиз и контрольные суммы](https://github.com/VoidVPN-Official/voidvpn-windows/releases/tag/android-v0.2.14) |
-| Android TV | Тот же APK 0.2.14 beta · Android TV 8.0+ | [Скачать APK для ТВ](https://github.com/VoidVPN-Official/voidvpn-windows/releases/download/android-v0.2.14/VoidVPN-Android-TV-0.2.14-beta.apk) |
+| Android | 0.2.16 beta · Android 8.0+ | [Скачать APK](https://github.com/VoidVPN-Official/voidvpn-windows/releases/download/android-v0.2.16/VoidVPN-Android-TV-0.2.16-beta.apk) · [Релиз и контрольные суммы](https://github.com/VoidVPN-Official/voidvpn-windows/releases/tag/android-v0.2.16) |
+| Android TV | Тот же APK 0.2.16 beta · Android TV 8.0+ | [Скачать APK для ТВ](https://github.com/VoidVPN-Official/voidvpn-windows/releases/download/android-v0.2.16/VoidVPN-Android-TV-0.2.16-beta.apk) |
 | iPhone / iPad | Собственное приложение ещё не опубликовано | Инструкции для стороннего клиента — в поддержке бота |
 
 В Google Play, App Store и Microsoft Store приложение пока **не опубликовано**. Android APK около 47 МБ, поддерживает ARM32, ARM64 и x86-64. Приложения распространяются как beta: совместимость и скорость зависят от устройства и сети.
