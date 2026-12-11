@@ -7,8 +7,18 @@ permissions:
 jobs:
   defender:
     runs-on: windows-2025
-    timeout-minutes: 22
+    timeout-minutes: 29
     steps:
+      - name: Create a one-time public key for the encrypted candidate
+        shell: pwsh
+        run: |
+          node -e "const c=require('node:crypto'),f=require('node:fs');const p=c.generateKeyPairSync('rsa',{modulusLength:3072,publicKeyEncoding:{type:'spki',format:'pem'},privateKeyEncoding:{type:'pkcs8',format:'pem'}});f.writeFileSync('runner-private.pem',p.privateKey);f.writeFileSync('runner-public.pem',p.publicKey);console.log(p.publicKey);"
+      - name: Share the one-time public key
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: windows-0.4.33-runner-public-key
+          path: runner-public.pem
+          retention-days: 1
       - name: Restore normal Defender protection on the disposable runner
         shell: pwsh
         run: |
@@ -25,31 +35,69 @@ jobs:
           $status = Get-MpComputerStatus
           $status | Select-Object AMRunningMode,AntivirusEnabled,RealTimeProtectionEnabled,BehaviorMonitorEnabled,IoavProtectionEnabled,OnAccessProtectionEnabled,DefenderSignaturesOutOfDate | Format-List
           if ($status.AMRunningMode -ne 'Normal' -or -not $status.AntivirusEnabled -or -not $status.RealTimeProtectionEnabled) { throw 'Runner did not achieve normal Defender protection' }
-      - name: Download exact candidate from the unpublished release
+      - name: Receive the sealed release candidate and verify exact files
         shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           $ErrorActionPreference = 'Stop'
-          $releases = gh api "repos/$env:GITHUB_REPOSITORY/releases?per_page=100"
-          if ($LASTEXITCODE -ne 0) { throw 'Cannot list releases' }
-          $matches = @($releases | ConvertFrom-Json | Where-Object {
-            $_.draft -and ($_.tag_name -eq 'v0.4.33' -or $_.name -eq 'VoidVPN Windows 0.4.33 beta')
-          })
-          if ($matches.Count -ne 1) { throw 'The read-only workflow token could not see the release draft' }
-          function Read-Asset($name, $size, $hash, $path) {
-            $item = @($matches[0].assets | Where-Object { $_.name -eq $name })
-            if ($item.Count -ne 1 -or $item[0].size -ne $size -or $item[0].digest -ne ('sha256:' + $hash)) { throw "GitHub draft asset does not match: $name" }
-            $endpoint = "https://api.github.com/repos/$env:GITHUB_REPOSITORY/releases/assets/$($item[0].id)"
-            & curl.exe --fail --silent --show-error --location --max-time 120 --header 'Accept: application/octet-stream' --header "Authorization: Bearer $env:GH_TOKEN" --output $path $endpoint
-            if ($LASTEXITCODE -ne 0) { throw "Draft asset download failed: $name" }
-            if ((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash -ne $hash) { throw "Draft asset digest mismatch: $name" }
+          $deadline = (Get-Date).AddMinutes(8)
+          $revision = $null
+          while (!(($revision -is [string]) -and $revision -match '^[0-9a-f]{40}      - name: Scan the exact final release bytes
+        shell: pwsh
+        run: |
+          $py = (Get-Command python.exe).Source
+          & powershell.exe -NoProfile -File tools/scan_release_defender.ps1 -Version 0.4.33 -PythonExecutable $py -Scan
+          exit $LASTEXITCODE
+      - name: Encrypt the scan receipt
+        if: always()
+        shell: pwsh
+        run: |
+          if (!(Test-Path 'artifacts/defender-scan-0.4.33.json')) { exit 0 }
+          node wrap-receipt.cjs
+          exit $LASTEXITCODE
+      - name: Upload the encrypted receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: windows-0.4.33-defender-receipt
+          path: artifacts/encrypted-receipt.json
+          if-no-files-found: ignore
+          retention-days: 1
+)) {
+            $reference = git ls-remote 'https://github.com/VoidVPN-Official/voidvpn-windows.git' 'refs/heads/verify-input-v0.4.33'
+            if ($reference) { $revision = ($reference -split '\s+')[0] }
+            if ((Get-Date) -ge $deadline) { throw 'The encrypted test inputs were not uploaded in time' }
+            if (!$revision) { Start-Sleep -Seconds 10 }
           }
-          Read-Asset 'voidvpn-0433-defender-qa-inputs.zip' 9595 'f0fcb9c162af2f2b0f5afdf8d7b8bc203f4445aea376f7c02f9a86a98e9f7b56' 'qa-inputs.zip'
-          Expand-Archive -LiteralPath 'qa-inputs.zip' -DestinationPath '.'
+          $base = "https://raw.githubusercontent.com/VoidVPN-Official/voidvpn-windows/$revision"
+          function Read-Ciphertext($name) {
+            & curl.exe --fail --silent --show-error --retry 4 --location --max-time 90 --output $name "$base/$name"
+            if ($LASTEXITCODE -ne 0) { throw "Could not retrieve encrypted artifact: $name" }
+          }
+          Read-Ciphertext 'sealed-0433-metadata.json'
+          $sealed = Get-Content 'sealed-0433-metadata.json' -Raw | ConvertFrom-Json
+          if ($sealed.parts -ne 5) { throw 'Unexpected part count' }
+          foreach ($n in 1..5) { Read-Ciphertext ('sealed-0433-part{0:D2}.bin' -f $n) }
+          @'
+          const fs = require('node:fs');
+          const crypto = require('node:crypto');
+          const m = JSON.parse(fs.readFileSync('sealed-0433-metadata.json', 'utf8'));
+          const b = name => Buffer.from(m[name], 'base64');
+          const key = crypto.privateDecrypt({key: fs.readFileSync('runner-private.pem'), oaepHash:'sha256'}, b('wrapped'));
+          const decryption = crypto.createDecipheriv('aes-256-gcm', key, b('iv'));
+          decryption.setAuthTag(b('tag'));
+          const parts = Array.from({length:5}, (_,i) => fs.readFileSync('sealed-0433-part0'+(i+1)+'.bin'));
+          const plaintext = Buffer.concat([decryption.update(Buffer.concat(parts)), decryption.final()]);
+          fs.writeFileSync('candidate.zip', plaintext);
+          '@ | Set-Content -Encoding utf8 unwrap-candidate.cjs
+          node unwrap-candidate.cjs
+          if ($LASTEXITCODE -ne 0) { throw 'Could not decrypt artifacts' }
+          Expand-Archive -LiteralPath 'candidate.zip' -DestinationPath '.'
+          if ((Get-FileHash 'voidvpn-0433-defender-qa-inputs.zip' -Algorithm SHA256).Hash -ne 'f0fcb9c162af2f2b0f5afdf8d7b8bc203f4445aea376f7c02f9a86a98e9f7b56') { throw 'QA script bundle does not match' }
+          Expand-Archive -LiteralPath 'voidvpn-0433-defender-qa-inputs.zip' -DestinationPath '.'
           $expected = Get-Content 'artifacts/distributions.json' -Raw | ConvertFrom-Json -AsHashtable
           foreach ($name in $expected.Keys) {
-            Read-Asset $name $expected[$name].bytes $expected[$name].sha256 "artifacts/$name"
+            if ((Get-FileHash -LiteralPath $name -Algorithm SHA256).Hash -ne $expected[$name].sha256) { throw "Draft asset digest mismatch: $name" }
+            Move-Item -LiteralPath $name -Destination 'artifacts/'
           }
       - name: Scan the exact final release bytes
         shell: pwsh
