@@ -4,18 +4,18 @@
 
 Новости версий, инструкции и известные проблемы — в канале [VoidVPN · Обновления и помощь](https://t.me/VoidVPN_Updates).
 
-**Windows 0.4.34 beta** добавляет выбор протоколов XHTTP и Shadowsocks для подписок, в которых они доступны. [Скачать установщик](https://github.com/VoidVPN-Official/voidvpn-windows/releases/tag/v0.4.34).
+**Windows 0.4.35 beta** подключается к актуальному серверу через VLESS + REALITY + XHTTP. [Скачать установщик](https://github.com/VoidVPN-Official/voidvpn-windows/releases/tag/v0.4.35).
 
-**Обновление от 11 декабря 2026 года.** В [версии 0.2.23 beta](https://github.com/VoidVPN-Official/voidvpn-windows/releases/tag/android-v0.2.23) для Android и Android TV появился выбор XHTTP и Shadowsocks для подписок, в которых они доступны. Обновитесь из приложения или [скачайте APK](https://github.com/VoidVPN-Official/voidvpn-windows/releases/download/android-v0.2.23/VoidVPN-Android-TV-0.2.23-beta.apk).
+**Обновление от 11 декабря 2026 года.** В [версии 0.2.24 beta](https://github.com/VoidVPN-Official/voidvpn-windows/releases/tag/android-v0.2.24) для Android и Android TV основной VPN переведён на VLESS + REALITY + XHTTP. Обновитесь из приложения или [скачайте APK](https://github.com/VoidVPN-Official/voidvpn-windows/releases/download/android-v0.2.24/VoidVPN-Android-TV-0.2.24-beta.apk).
 
 ## Официальные загрузки
 
 | Устройство | Версия и требования | Загрузка |
 | --- | --- | --- |
-| Windows | 0.4.34 beta · Windows 10/11, x64 | [Установщик EXE](https://github.com/VoidVPN-Official/voidvpn-windows/releases/download/v0.4.34/VoidVPN-Setup-0.4.34.exe) · [Portable и контрольные суммы](https://github.com/VoidVPN-Official/voidvpn-windows/releases/tag/v0.4.34) |
-| Android | 0.2.23 beta · Android 8.0+ | [Скачать APK](https://github.com/VoidVPN-Official/voidvpn-windows/releases/download/android-v0.2.23/VoidVPN-Android-TV-0.2.23-beta.apk) · [Релиз и контрольные суммы](https://github.com/VoidVPN-Official/voidvpn-windows/releases/tag/android-v0.2.23) |
-| Android TV | Тот же APK 0.2.23 beta · Android TV 8.0+ | [Скачать APK для ТВ](https://github.com/VoidVPN-Official/voidvpn-windows/releases/download/android-v0.2.23/VoidVPN-Android-TV-0.2.23-beta.apk) |
-| iPhone / iPad | Собственное приложение ещё не опубликовано | [Установить VK Tun через TestFlight](https://testflight.apple.com/join/ANm6cmDv) · [Инструкция](https://77-221-141-148.sslip.io:8443/downloads/voidvpn-whitelists-guide-ru.md) |
+| Windows | 0.4.35 beta · Windows 10/11, x64 | [Установщик EXE](https://github.com/VoidVPN-Official/voidvpn-windows/releases/download/v0.4.35/VoidVPN-Setup-0.4.35.exe) · [Portable и контрольные суммы](https://github.com/VoidVPN-Official/voidvpn-windows/releases/tag/v0.4.35) |
+| Android | 0.2.24 beta · Android 8.0+ | [Скачать APK](https://github.com/VoidVPN-Official/voidvpn-windows/releases/download/android-v0.2.24/VoidVPN-Android-TV-0.2.24-beta.apk) · [Релиз и контрольные суммы](https://github.com/VoidVPN-Official/voidvpn-windows/releases/tag/android-v0.2.24) |
+| Android TV | Тот же APK 0.2.24 beta · Android TV 8.0+ | [Скачать APK для ТВ](https://github.com/VoidVPN-Official/voidvpn-windows/releases/download/android-v0.2.24/VoidVPN-Android-TV-0.2.24-beta.apk) |
+| iPhone / iPad | Белые списки через VK Turn Proxy, если приложение уже установлено | [Получить персональную ссылку и инструкцию в боте](https://t.me/VoidFastVPNBot?start=mini_whitelist) · [TestFlight](https://testflight.apple.com/join/ANm6cmDv), бета заполнена |
 
 В Google Play, App Store и Microsoft Store приложение пока **не опубликовано**. Android APK около 47 МБ, поддерживает ARM32, ARM64 и x86-64. Приложения распространяются как beta: совместимость и скорость зависят от устройства и сети.
 
