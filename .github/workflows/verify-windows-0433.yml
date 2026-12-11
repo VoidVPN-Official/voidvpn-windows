@@ -41,28 +41,7 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $deadline = (Get-Date).AddMinutes(8)
           $revision = $null
-          while (!(($revision -is [string]) -and $revision -match '^[0-9a-f]{40}      - name: Scan the exact final release bytes
-        shell: pwsh
-        run: |
-          $py = (Get-Command python.exe).Source
-          & powershell.exe -NoProfile -File tools/scan_release_defender.ps1 -Version 0.4.33 -PythonExecutable $py -Scan
-          exit $LASTEXITCODE
-      - name: Encrypt the scan receipt
-        if: always()
-        shell: pwsh
-        run: |
-          if (!(Test-Path 'artifacts/defender-scan-0.4.33.json')) { exit 0 }
-          node wrap-receipt.cjs
-          exit $LASTEXITCODE
-      - name: Upload the encrypted receipt
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: windows-0.4.33-defender-receipt
-          path: artifacts/encrypted-receipt.json
-          if-no-files-found: ignore
-          retention-days: 1
-)) {
+          while (!(($revision -is [string]) -and $revision -match '^[0-9a-f]{40}$')) {
             $reference = git ls-remote 'https://github.com/VoidVPN-Official/voidvpn-windows.git' 'refs/heads/verify-input-v0.4.33'
             if ($reference) { $revision = ($reference -split '\s+')[0] }
             if ((Get-Date) -ge $deadline) { throw 'The encrypted test inputs were not uploaded in time' }
