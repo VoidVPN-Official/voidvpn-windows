@@ -1,0 +1,74 @@
+name: Verify Windows 0.4.33 on a separate runner
+on:
+  push:
+    branches: [verify-v0.4.33]
+permissions:
+  contents: read
+jobs:
+  defender:
+    runs-on: windows-2025
+    timeout-minutes: 22
+    steps:
+      - name: Restore normal Defender protection on the disposable runner
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $policy = 'HKLM:/SOFTWARE/Policies/Microsoft/Windows Advanced Threat Protection'
+          if (Test-Path $policy) {
+            $mode = Get-ItemPropertyValue $policy -Name ForceDefenderPassiveMode -ErrorAction SilentlyContinue
+            if ($mode -eq 1) { Set-ItemProperty $policy -Name ForceDefenderPassiveMode -Value 0 }
+          }
+          $exclusions = @((Get-MpPreference).ExclusionPath | Where-Object { $_ })
+          if ($exclusions.Count) { Remove-MpPreference -ExclusionPath $exclusions }
+          Set-MpPreference -DisableRealtimeMonitoring $false -DisableBehaviorMonitoring $false -DisableIOAVProtection $false -DisableArchiveScanning $false -DisableScriptScanning $false
+          Update-MpSignature
+          $status = Get-MpComputerStatus
+          $status | Select-Object AMRunningMode,AntivirusEnabled,RealTimeProtectionEnabled,BehaviorMonitorEnabled,IoavProtectionEnabled,OnAccessProtectionEnabled,DefenderSignaturesOutOfDate | Format-List
+          if ($status.AMRunningMode -ne 'Normal' -or -not $status.AntivirusEnabled -or -not $status.RealTimeProtectionEnabled) { throw 'Runner did not achieve normal Defender protection' }
+      - name: Download exact candidate from the unpublished release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $releases = gh api "repos/$env:GITHUB_REPOSITORY/releases?per_page=100"
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot list releases' }
+          $matches = @($releases | ConvertFrom-Json | Where-Object {
+            $_.draft -and ($_.tag_name -eq 'v0.4.33' -or $_.name -eq 'VoidVPN Windows 0.4.33 beta')
+          })
+          if ($matches.Count -ne 1) { throw 'The read-only workflow token could not see the release draft' }
+          function Read-Asset($name, $size, $hash, $path) {
+            $item = @($matches[0].assets | Where-Object { $_.name -eq $name })
+            if ($item.Count -ne 1 -or $item[0].size -ne $size -or $item[0].digest -ne ('sha256:' + $hash)) { throw "GitHub draft asset does not match: $name" }
+            $endpoint = "https://api.github.com/repos/$env:GITHUB_REPOSITORY/releases/assets/$($item[0].id)"
+            & curl.exe --fail --silent --show-error --location --max-time 120 --header 'Accept: application/octet-stream' --header "Authorization: Bearer $env:GH_TOKEN" --output $path $endpoint
+            if ($LASTEXITCODE -ne 0) { throw "Draft asset download failed: $name" }
+            if ((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash -ne $hash) { throw "Draft asset digest mismatch: $name" }
+          }
+          Read-Asset 'voidvpn-0433-defender-qa-inputs.zip' 9595 'f0fcb9c162af2f2b0f5afdf8d7b8bc203f4445aea376f7c02f9a86a98e9f7b56' 'qa-inputs.zip'
+          Expand-Archive -LiteralPath 'qa-inputs.zip' -DestinationPath '.'
+          $expected = Get-Content 'artifacts/distributions.json' -Raw | ConvertFrom-Json -AsHashtable
+          foreach ($name in $expected.Keys) {
+            Read-Asset $name $expected[$name].bytes $expected[$name].sha256 "artifacts/$name"
+          }
+      - name: Scan the exact final release bytes
+        shell: pwsh
+        run: |
+          $py = (Get-Command python.exe).Source
+          & powershell.exe -NoProfile -File tools/scan_release_defender.ps1 -Version 0.4.33 -PythonExecutable $py -Scan
+          exit $LASTEXITCODE
+      - name: Encrypt the scan receipt
+        if: always()
+        shell: pwsh
+        run: |
+          if (!(Test-Path 'artifacts/defender-scan-0.4.33.json')) { exit 0 }
+          node wrap-receipt.cjs
+          exit $LASTEXITCODE
+      - name: Upload the encrypted receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: windows-0.4.33-defender-receipt
+          path: artifacts/encrypted-receipt.json
+          if-no-files-found: ignore
+          retention-days: 1
