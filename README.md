@@ -4,17 +4,21 @@
 
 Новости версий, инструкции и известные проблемы — в канале [VoidVPN · Обновления и помощь](https://t.me/VoidVPN_Updates).
 
-**Windows 0.4.35 beta** подключается к актуальному серверу через VLESS + REALITY + XHTTP. [Скачать установщик](https://github.com/VoidVPN-Official/voidvpn-windows/releases/tag/v0.4.35).
+**Обновление от 12 декабря 2026 года**
 
-**Обновление от 11 декабря 2026 года.** В [версии 0.2.24 beta](https://github.com/VoidVPN-Official/voidvpn-windows/releases/tag/android-v0.2.24) для Android и Android TV основной VPN переведён на VLESS + REALITY + XHTTP. Обновитесь из приложения или [скачайте APK](https://github.com/VoidVPN-Official/voidvpn-windows/releases/download/android-v0.2.24/VoidVPN-Android-TV-0.2.24-beta.apk).
+[Windows 0.4.36](https://github.com/VoidVPN-Official/voidvpn-windows/releases/tag/v0.4.36) проверяет профиль после смены сервера при запуске. Исправлены загрузка подписки при сбое DNS и продление сеанса для белых списков.
+
+[Android и Android TV 0.2.25](https://github.com/VoidVPN-Official/voidvpn-windows/releases/tag/android-v0.2.25) используют актуальный адрес для входа и обновления подписки с проверкой сертификата. Обновитесь через «Проверить обновления» или [скачайте APK](https://github.com/VoidVPN-Official/voidvpn-windows/releases/download/android-v0.2.25/VoidVPN-Android-TV-0.2.25-beta.apk). Удалять приложение не нужно.
+
+**Известное ограничение.** В некоторых сетях прямое подключение к серверу недоступно. Исправление DNS само по себе этого не решает. Вход в VK в клиентах VoidVPN пока не поддерживается. Если VK отклоняет гостевой доступ и прямое резервное подключение недоступно, белые списки не подключатся.
 
 ## Официальные загрузки
 
 | Устройство | Версия и требования | Загрузка |
 | --- | --- | --- |
-| Windows | 0.4.35 beta · Windows 10/11, x64 | [Установщик EXE](https://github.com/VoidVPN-Official/voidvpn-windows/releases/download/v0.4.35/VoidVPN-Setup-0.4.35.exe) · [Portable и контрольные суммы](https://github.com/VoidVPN-Official/voidvpn-windows/releases/tag/v0.4.35) |
-| Android | 0.2.24 beta · Android 8.0+ | [Скачать APK](https://github.com/VoidVPN-Official/voidvpn-windows/releases/download/android-v0.2.24/VoidVPN-Android-TV-0.2.24-beta.apk) · [Релиз и контрольные суммы](https://github.com/VoidVPN-Official/voidvpn-windows/releases/tag/android-v0.2.24) |
-| Android TV | Тот же APK 0.2.24 beta · Android TV 8.0+ | [Скачать APK для ТВ](https://github.com/VoidVPN-Official/voidvpn-windows/releases/download/android-v0.2.24/VoidVPN-Android-TV-0.2.24-beta.apk) |
+| Windows | 0.4.36 beta · Windows 10/11, x64 | [Установщик EXE](https://github.com/VoidVPN-Official/voidvpn-windows/releases/download/v0.4.36/VoidVPN-Setup-0.4.36.exe) · [Portable и контрольные суммы](https://github.com/VoidVPN-Official/voidvpn-windows/releases/tag/v0.4.36) |
+| Android | 0.2.25 beta · Android 8.0+ | [Скачать APK](https://github.com/VoidVPN-Official/voidvpn-windows/releases/download/android-v0.2.25/VoidVPN-Android-TV-0.2.25-beta.apk) · [Релиз и контрольные суммы](https://github.com/VoidVPN-Official/voidvpn-windows/releases/tag/android-v0.2.25) |
+| Android TV | Тот же APK 0.2.25 beta · Android TV 8.0+ | [Скачать APK для ТВ](https://github.com/VoidVPN-Official/voidvpn-windows/releases/download/android-v0.2.25/VoidVPN-Android-TV-0.2.25-beta.apk) |
 | iPhone / iPad | Белые списки через VK Turn Proxy, если приложение уже установлено | [Получить персональную ссылку и инструкцию в боте](https://t.me/VoidFastVPNBot?start=mini_whitelist) · [TestFlight](https://testflight.apple.com/join/ANm6cmDv), бета заполнена |
 
 В Google Play, App Store и Microsoft Store приложение пока **не опубликовано**. Android APK около 47 МБ, поддерживает ARM32, ARM64 и x86-64. Приложения распространяются как beta: совместимость и скорость зависят от устройства и сети.
@@ -36,7 +40,7 @@
 
 - **Основной VPN** — обычное подключение по вашему тарифу.
 - **Белые списки** — отдельный оплачиваемый пакет. Для него требуется активная оплаченная основная подписка. Этот режим не включён автоматически в основной тариф.
-- **Авто** сначала проверяет основной режим и при ошибке один раз пробует резервный, если он доступен аккаунту.
+- После смены сервера обновите приложение. Если в Windows остался старый профиль, откройте «Подписка» и обновите её.
 
 Актуальные цены, срок доступа и условия пробного периода показаны в [боте и кабинете](https://t.me/VoidFastVPNBot). Оплата сервиса выполняется через Telegram Stars. Установку приложения не следует путать с покупкой доступа.
 
