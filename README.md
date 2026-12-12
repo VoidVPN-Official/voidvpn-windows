@@ -6,7 +6,7 @@
 
 **Обновление от 12 декабря 2026 года**
 
-[Windows 0.4.36](https://github.com/VoidVPN-Official/voidvpn-windows/releases/tag/v0.4.36) проверяет профиль после смены сервера при запуске. Исправлены загрузка подписки при сбое DNS и продление сеанса для белых списков.
+[Windows 0.4.37](https://github.com/VoidVPN-Official/voidvpn-windows/releases/tag/v0.4.37) получила новую точку входа. После установки приложение обновит профиль.
 
 [Android и Android TV 0.2.26](https://github.com/VoidVPN-Official/voidvpn-windows/releases/tag/android-v0.2.26) получили новую точку входа. Установите APK поверх старой версии или нажмите «Проверить обновления». В Happ обновите действующую подписку.
 
@@ -16,7 +16,7 @@
 
 | Устройство | Версия и требования | Загрузка |
 | --- | --- | --- |
-| Windows | 0.4.36 beta · Windows 10/11, x64 | [Установщик EXE](https://github.com/VoidVPN-Official/voidvpn-windows/releases/download/v0.4.36/VoidVPN-Setup-0.4.36.exe) · [Portable и контрольные суммы](https://github.com/VoidVPN-Official/voidvpn-windows/releases/tag/v0.4.36) |
+| Windows | 0.4.37 beta · Windows 10/11, x64 | [Установщик EXE](https://github.com/VoidVPN-Official/voidvpn-windows/releases/download/v0.4.37/VoidVPN-Setup-0.4.37.exe) · [Portable и контрольные суммы](https://github.com/VoidVPN-Official/voidvpn-windows/releases/tag/v0.4.37) |
 | Android | 0.2.26 beta · Android 8.0+ | [Скачать APK](https://github.com/VoidVPN-Official/voidvpn-windows/releases/download/android-v0.2.26/VoidVPN-Android-TV-0.2.26-beta.apk) · [Релиз и контрольные суммы](https://github.com/VoidVPN-Official/voidvpn-windows/releases/tag/android-v0.2.26) |
 | Android TV | Тот же APK 0.2.26 beta · Android TV 8.0+ | [Скачать APK для ТВ](https://github.com/VoidVPN-Official/voidvpn-windows/releases/download/android-v0.2.26/VoidVPN-Android-TV-0.2.26-beta.apk) |
 | iPhone / iPad | Белые списки через VK Turn Proxy, если приложение уже установлено | [Получить персональную ссылку и инструкцию в боте](https://t.me/VoidFastVPNBot?start=mini_whitelist) · [TestFlight](https://testflight.apple.com/join/ANm6cmDv), бета заполнена |
