@@ -7,7 +7,7 @@ permissions:
 jobs:
   verify:
     if: github.actor == github.repository_owner && github.ref == 'refs/heads/verify-v0.4.39'
-    runs-on: windows-2025
+    runs-on: windows-2022
     timeout-minutes: 22
     steps:
       - uses: actions/checkout@v4
@@ -16,7 +16,13 @@ jobs:
           persist-credentials: false
       - name: Check Windows Defender
         shell: pwsh
-        run: ./release-check.ps1 prepare
+        run: |
+          for ($attempt=1; $attempt -le 3; $attempt++) {
+            & pwsh -NoProfile -File ./release-check.ps1 prepare
+            if ($LASTEXITCODE -eq 0) { exit 0 }
+            if ($attempt -lt 3) { Start-Sleep -Seconds 20 }
+          }
+          throw 'Defender is not ready'
       - name: Verify the unpublished release assets
         shell: pwsh
         env:
