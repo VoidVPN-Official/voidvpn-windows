@@ -1,0 +1,47 @@
+name: Windows 0.4.41 release verification
+on:
+  push:
+    branches: [verify-v0.4.41]
+permissions:
+  contents: write
+jobs:
+  verify:
+    if: github.actor == github.repository_owner && github.ref == 'refs/heads/verify-v0.4.41'
+    runs-on: windows-2022
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 717e7a7a1e91256abf59f972bd459055b074bd02
+          persist-credentials: false
+      - name: Check Windows Defender
+        shell: pwsh
+        run: |
+          for ($attempt=1; $attempt -le 3; $attempt++) {
+            try {
+              ./release-check.ps1 prepare
+              break
+            } catch {
+              if ($attempt -eq 3) { throw }
+              Start-Sleep -Seconds 15
+            }
+          }
+      - name: Verify the unpublished release assets
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./release-check.ps1 download
+      - name: Scan installer, archive and portable files
+        shell: pwsh
+        run: ./release-check.ps1 scan
+      - name: Encrypt the report
+        shell: pwsh
+        if: always()
+        run: ./release-check.ps1 receipt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: windows-0.4.41-defender-receipt
+          path: artifacts/encrypted-receipt.json
+          if-no-files-found: warn
+          retention-days: 1
